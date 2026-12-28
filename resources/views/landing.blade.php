@@ -23,7 +23,7 @@
                 </h1>
                 <p class="lp-desc">{{ $rb['description'] }}</p>
 
-                <a href="{{ auth()->check() ? route('dashboard') : route('login') }}" class="lp-btn">
+                <a href="{{ auth()->check() ? route('dashboard') : route('login') }}" class="lp-btn" id="lpLoginBtn">
                     {{ auth()->check() ? 'GO TO DASHBOARD' : 'PRESS HERE TO LOGIN' }}
                 </a>
             </div>
@@ -34,4 +34,21 @@
             <span>&copy; {{ date('Y') }}</span>
         </footer>
     </div>
+
+    <script>
+        (function () {
+            var btn = document.getElementById('lpLoginBtn');
+            var shell = document.querySelector('.lp-shell');
+            if (!btn || !shell) return;
+            btn.addEventListener('click', function (e) {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                e.preventDefault();
+                var href = btn.getAttribute('href');
+                shell.classList.add('lp-leaving');
+                setTimeout(function () {
+                    window.location.href = href;
+                }, 380);
+            });
+        })();
+    </script>
 @endsection
