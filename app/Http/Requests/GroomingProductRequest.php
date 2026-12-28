@@ -26,8 +26,6 @@ class GroomingProductRequest extends FormRequest
                 ? ['required', 'integer', 'min:0', 'max:1000000']
                 : ['nullable', 'integer', 'min:0', 'max:1000000'],
             'status' => ['required', Rule::in(['active', 'inactive'])],
-            'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
-            'remove_photo' => ['nullable', 'boolean'],
         ];
     }
 
@@ -43,7 +41,6 @@ class GroomingProductRequest extends FormRequest
             'minimum_stock' => 'stok minimum',
             'current_stock' => 'stok awal',
             'status' => 'status',
-            'photo' => 'foto produk',
         ];
     }
 
@@ -51,9 +48,6 @@ class GroomingProductRequest extends FormRequest
     {
         return [
             'current_stock.required' => 'Stok awal wajib diisi.',
-            'photo.image' => 'Foto produk harus berupa gambar.',
-            'photo.mimes' => 'Format foto harus JPG, JPEG, PNG, atau WEBP.',
-            'photo.max' => 'Ukuran foto maksimal 2 MB.',
         ];
     }
 }

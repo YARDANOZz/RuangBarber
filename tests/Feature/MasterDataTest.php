@@ -120,7 +120,6 @@ class MasterDataTest extends TestCase
             'minimum_stock' => 4,
             'current_stock' => 7,
             'status' => 'active',
-            'photo' => UploadedFile::fake()->image('pomade.jpg', 400, 400),
         ]);
 
         $response->assertRedirect(route('grooming-products.index'));
@@ -128,8 +127,7 @@ class MasterDataTest extends TestCase
         $product = Product::where('product_name', 'Pomade Test')->firstOrFail();
         $this->assertSame('grooming', $product->product_type);
         $this->assertSame('80000.00', $product->selling_price);
-        $this->assertNotNull($product->photo);
-        Storage::disk('public')->assertExists($product->photo);
+        $this->assertNull($product->photo);
         $this->assertDatabaseHas('stock_movements', [
             'id_product' => $product->id_product,
             'movement_type' => 'masuk',
@@ -169,7 +167,6 @@ class MasterDataTest extends TestCase
             'selling_price' => 81000,
             'minimum_stock' => 5,
             'status' => 'active',
-            'remove_photo' => 1,
         ]);
 
         $response->assertRedirect(route('grooming-products.index'));

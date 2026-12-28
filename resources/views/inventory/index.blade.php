@@ -94,11 +94,7 @@
                             <tr>
                                 <td>
                                     <div class="rb-product-cell">
-                                        @if ($product->photo)
-                                            <img src="{{ $product->photo_url }}" alt="{{ $product->product_name }}" class="rb-thumb">
-                                        @else
-                                            <span class="rb-thumb rb-thumb-empty"><i class="bi {{ $product->is_grooming ? 'bi-droplet-half' : 'bi-box' }}"></i></span>
-                                        @endif
+                                        <span class="rb-thumb rb-thumb-empty"><i class="bi {{ $product->is_grooming ? 'bi-droplet-half' : 'bi-box' }}"></i></span>
                                         <div>
                                             <strong>{{ $product->product_name }}</strong>
                                             <small><span class="rb-code">{{ $product->code }}</span> · per {{ $product->unit }}</small>

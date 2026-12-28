@@ -54,11 +54,7 @@
                              data-price="{{ (float) $product->selling_price }}"
                              data-stock="{{ $product->current_stock }}"
                              data-category="{{ $product->category ?? '' }}">
-                            @if ($product->photo)
-                                <img src="{{ $product->photo_url }}" alt="{{ $product->product_name }}" class="pos-product-img" loading="lazy">
-                            @else
-                                <div class="pos-product-placeholder"><i class="bi bi-droplet-half"></i></div>
-                            @endif
+                            <div class="pos-product-placeholder"><i class="bi bi-droplet-half"></i></div>
                             <div class="pos-product-body">
                                 <span class="pos-product-cat">{{ $product->category ?: 'Grooming' }}</span>
                                 <span class="pos-product-name">{{ $product->product_name }}</span>

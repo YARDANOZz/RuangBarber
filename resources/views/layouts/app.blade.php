@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Dashboard') — {{ config('ruangbarber.name') }}</title>
-    <link rel="icon" href="{{ asset('favicon.ico') }}">
+    <link rel="icon" href="{{ asset('images/logo-rb.png') }}">
     <link rel="stylesheet" href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
     <link rel="stylesheet" href="{{ asset('fonts/fonts.css') }}">
@@ -19,10 +19,10 @@
 
     <aside class="rb-sidebar" id="rbSidebar">
         <a href="{{ route('dashboard') }}" class="rb-brand text-decoration-none">
-            <span class="rb-brand-mark"><x-logo-mark /></span>
+            <span class="rb-brand-mark"><x-logo-mark width="32" height="32" /></span>
             <span class="rb-brand-text">
-                <strong>RUANG BARBER</strong>
-                <small>Urban Grooming</small>
+                <strong>R&amp;B BARBERSHOP</strong>
+                <small>MANAGEMENT</small>
             </span>
         </a>
 

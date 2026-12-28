@@ -30,13 +30,9 @@
             </div>
             <div class="rb-card-body">
                 <div class="d-flex gap-3 align-items-start mb-3">
-                    @if ($product->photo)
-                        <img src="{{ $product->photo_url }}" alt="{{ $product->product_name }}" class="rb-thumb" style="width: 84px; height: 84px;">
-                    @else
-                        <span class="rb-thumb rb-thumb-empty" style="width: 84px; height: 84px; font-size: 1.6rem;">
-                            <i class="bi {{ $product->is_grooming ? 'bi-droplet-half' : 'bi-box' }}"></i>
-                        </span>
-                    @endif
+                    <span class="rb-thumb rb-thumb-empty" style="width: 84px; height: 84px; font-size: 1.6rem;">
+                        <i class="bi {{ $product->is_grooming ? 'bi-droplet-half' : 'bi-box' }}"></i>
+                    </span>
                     <div>
                         <h3 class="font-head" style="font-size: 1.1rem; font-weight: 800; margin-bottom: 4px;">{{ $product->product_name }}</h3>
                         <div class="d-flex flex-wrap gap-1">

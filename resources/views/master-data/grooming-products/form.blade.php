@@ -158,37 +158,12 @@
                 <div class="rb-card">
                     <div class="rb-card-head">
                         <div>
-                            <h2>Foto Produk</h2>
-                            <p>Format JPG, PNG, atau WEBP. Maksimal 2 MB.</p>
+                            <h2>Simpan Produk</h2>
+                            <p>Periksa kembali data sebelum menyimpan.</p>
                         </div>
                     </div>
                     <div class="rb-card-body">
-                        @if ($product->photo)
-                            <img src="{{ $product->photo_url }}" alt="{{ $product->product_name }}" class="rb-photo-preview mb-3" id="photoPreview">
-                        @else
-                            <div class="rb-photo-placeholder mb-3" id="photoPlaceholder">
-                                <i class="bi bi-image"></i>
-                                <span>Belum ada foto produk</span>
-                            </div>
-                            <img src="" alt="Pratinjau foto" class="rb-photo-preview mb-3 d-none" id="photoPreview">
-                        @endif
-
-                        <label for="photo" class="form-label">Pilih Foto Baru</label>
-                        <input type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/webp"
-                               class="form-control @error('photo') is-invalid @enderror">
-                        @error('photo')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-
-                        @if ($product->photo)
-                            <div class="form-check mt-3">
-                                <input class="form-check-input" type="checkbox" id="remove_photo" name="remove_photo" value="1" @checked(old('remove_photo'))>
-                                <label class="form-check-label" for="remove_photo" style="font-size: 0.85rem;">Hapus foto saat ini</label>
-                            </div>
-                        @endif
-                        <div class="form-text mt-2">Foto tampil di katalog produk halaman utama dan POS.</div>
-
-                        <div class="d-grid gap-2 mt-4">
+                        <div class="d-grid gap-2">
                             <button type="submit" class="btn-rb btn-rb-primary">
                                 <i class="bi bi-check2"></i> {{ $mode === 'create' ? 'Simpan Produk' : 'Simpan Perubahan' }}
                             </button>
@@ -200,21 +175,3 @@
         </div>
     </form>
 @endsection
-
-@push('scripts')
-<script>
-(function () {
-    var input = document.getElementById('photo');
-    var preview = document.getElementById('photoPreview');
-    var placeholder = document.getElementById('photoPlaceholder');
-    if (!input || !preview) return;
-    input.addEventListener('change', function () {
-        var file = input.files && input.files[0];
-        if (!file) return;
-        preview.src = URL.createObjectURL(file);
-        preview.classList.remove('d-none');
-        if (placeholder) placeholder.classList.add('d-none');
-    });
-})();
-</script>
-@endpush

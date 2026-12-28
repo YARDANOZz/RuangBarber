@@ -81,11 +81,8 @@ class GroomingProductController extends Controller
     {
         $data = $request->validated();
         $initialStock = (int) $data['current_stock'];
-        $photoPath = $request->hasFile('photo')
-            ? $request->file('photo')->store('products', 'public')
-            : null;
 
-        DB::transaction(function () use ($data, $initialStock, $photoPath, $request, $inventoryService) {
+        DB::transaction(function () use ($data, $initialStock, $request, $inventoryService) {
             $product = Product::create([
                 'product_name' => $data['product_name'],
                 'product_type' => Product::TYPE_GROOMING,
@@ -96,7 +93,7 @@ class GroomingProductController extends Controller
                 'selling_price' => $data['selling_price'],
                 'current_stock' => $initialStock,
                 'minimum_stock' => $data['minimum_stock'],
-                'photo' => $photoPath,
+                'photo' => null,
                 'status' => $data['status'],
             ]);
 
@@ -122,13 +119,7 @@ class GroomingProductController extends Controller
 
         $data = $request->validated();
         $oldPhoto = $product->photo;
-        $newPhoto = $oldPhoto;
-
-        if ($request->hasFile('photo')) {
-            $newPhoto = $request->file('photo')->store('products', 'public');
-            $this->deleteStoredPhoto($oldPhoto);
-        } elseif ($request->boolean('remove_photo')) {
-            $newPhoto = null;
+        if ($oldPhoto) {
             $this->deleteStoredPhoto($oldPhoto);
         }
 
@@ -140,7 +131,7 @@ class GroomingProductController extends Controller
             'purchase_price' => $data['purchase_price'],
             'selling_price' => $data['selling_price'],
             'minimum_stock' => $data['minimum_stock'],
-            'photo' => $newPhoto,
+            'photo' => null,
             'status' => $data['status'],
         ]);
 

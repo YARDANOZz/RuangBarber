@@ -9,22 +9,19 @@ class ExampleTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_landing_page_renders_with_catalog_and_no_booking_form(): void
+    public function test_landing_page_is_staff_login_portal_only_without_booking(): void
     {
-        $this->seed();
-
         $response = $this->get('/');
 
         $response->assertOk();
-        $response->assertSee('RUANG BARBER');
+        $response->assertSee('R&amp;B BARBERSHOP', false);
         $response->assertSee('LOOK SHARP.');
         $response->assertSee('FEEL CONFIDENT.');
-        $response->assertSee('Matte Clay Pomade');
-        $response->assertSee('wa.me', false);
-        $response->assertSee('https://maps.app.goo.gl/wg9FApjbnKwrDJni8', false);
-        $response->assertSee('5.2362573', false);
-        $response->assertSee('Dwi Maulana');
-        $response->assertSee('Ramses');
-        $response->assertDontSee('<form method="POST" action="' . url('/booking') . '"', false);
+        $response->assertSee('PRESS HERE TO LOGIN');
+        $response->assertSee(route('login'), false);
+        $response->assertSee('images/landing-bg.jpg', false);
+        $response->assertDontSee('Book an Appointment');
+        $response->assertDontSee('wa.me', false);
+        $response->assertDontSee('images/products/', false);
     }
 }

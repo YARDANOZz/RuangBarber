@@ -3,9 +3,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Login — {{ config('ruangbarber.name') }}</title>
-    <meta name="description" content="Halaman login internal Ruang Barber.">
-    <link rel="icon" href="{{ asset('favicon.ico') }}">
+    <title>Login — R&amp;B Barbershop</title>
+    <meta name="description" content="Halaman login internal R&amp;B Barbershop Management System.">
+    <link rel="icon" href="{{ asset('images/logo-rb.png') }}">
     <link rel="stylesheet" href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
     <link rel="stylesheet" href="{{ asset('fonts/fonts.css') }}">
@@ -15,85 +15,91 @@
     <div class="auth-shell">
         <section class="auth-visual">
             <a href="{{ route('landing') }}" class="auth-brand">
-                <span class="auth-brand-mark"><x-logo-mark width="26" height="26" /></span>
+                <span class="auth-brand-mark"><x-logo-mark width="36" height="36" /></span>
                 <span class="auth-brand-text">
-                    <strong>RUANG BARBER</strong>
-                    <small>Urban Grooming</small>
+                    <strong>R&amp;B BARBERSHOP</strong>
+                    <small>MANAGEMENT SYSTEM</small>
                 </span>
             </a>
 
             <div class="auth-quote">
-                <span>Sistem Informasi Internal</span>
-                <h2>Look Sharp.<br>Feel Confident.</h2>
-                <p>Satu tempat untuk mengelola stok, pengadaan, penjualan, dan kehadiran tim Ruang Barber.</p>
+                <span class="auth-portal-pill">INTERNAL PORTAL</span>
+                <h2>Precision in<br>Every Detail.</h2>
+                <p>Unified sign-in for R&amp;B Barbershop Admin, Supervisors, and Kapster staff.</p>
             </div>
 
-            <div style="position: relative; z-index: 1; font-size: 0.78rem; color: rgba(255,255,255,0.5);">
-                &copy; {{ date('Y') }} Ruang Barber · Lhokseumawe, Aceh
+            <div class="auth-visual-foot">
+                <span>R&amp;B BARBERSHOP MANAGEMENT</span>
+                <span>&copy; {{ date('Y') }}</span>
             </div>
         </section>
 
         <section class="auth-panel">
-            <div class="auth-card">
-                <div class="auth-eyebrow">Portal Internal</div>
-                <h1>Welcome Back!</h1>
-                <p>Masuk menggunakan akun staf Anda untuk melanjutkan ke dashboard Ruang Barber.</p>
+            <div class="auth-wrap">
+                <a href="{{ route('landing') }}" class="auth-back">
+                    <i class="bi bi-arrow-left"></i> Back Home
+                </a>
 
-                @if ($errors->any())
-                    <div class="auth-alert" role="alert">
-                        <i class="bi bi-exclamation-triangle-fill"></i>
-                        <span>{{ $errors->first() }}</span>
-                    </div>
-                @endif
+                <div class="auth-card">
+                    <h1>Welcome Back!</h1>
+                    <p>Sign in to access your management system.</p>
 
-                <form method="POST" action="{{ route('login.store') }}" novalidate>
-                    @csrf
-
-                    <div class="mb-3">
-                        <label for="username" class="form-label">Username <span class="req">*</span></label>
-                        <div class="input-icon">
-                            <i class="bi bi-person"></i>
-                            <input type="text" id="username" name="username" value="{{ old('username') }}"
-                                   class="form-control @error('username') is-invalid @enderror"
-                                   placeholder="Masukkan username" autocomplete="username" autofocus required>
+                    @if ($errors->any())
+                        <div class="auth-alert" role="alert">
+                            <i class="bi bi-exclamation-triangle-fill"></i>
+                            <span>{{ $errors->first() }}</span>
                         </div>
-                        @error('username')
-                            <div class="invalid-feedback d-block">{{ $message }}</div>
-                        @enderror
-                    </div>
+                    @endif
 
-                    <div class="mb-3">
-                        <label for="password" class="form-label">Password <span class="req">*</span></label>
-                        <div class="input-icon position-relative">
-                            <i class="bi bi-lock"></i>
-                            <input type="password" id="password" name="password"
-                                   class="form-control @error('password') is-invalid @enderror"
-                                   placeholder="Masukkan password" autocomplete="current-password" required
-                                   style="padding-right: 44px;">
-                            <button type="button" class="auth-password-toggle" data-password-toggle="#password" aria-label="Tampilkan password">
-                                <i class="bi bi-eye"></i>
-                            </button>
+                    <form method="POST" action="{{ route('login.store') }}" novalidate>
+                        @csrf
+
+                        <div class="mb-3">
+                            <label for="username" class="form-label auth-label">USERNAME</label>
+                            <div class="input-icon">
+                                <i class="bi bi-person"></i>
+                                <input type="text" id="username" name="username" value="{{ old('username') }}"
+                                       class="form-control @error('username') is-invalid @enderror"
+                                       placeholder="Enter your username" autocomplete="username" autofocus required>
+                            </div>
+                            @error('username')
+                                <div class="invalid-feedback d-block">{{ $message }}</div>
+                            @enderror
                         </div>
-                        @error('password')
-                            <div class="invalid-feedback d-block">{{ $message }}</div>
-                        @enderror
-                    </div>
 
-                    <div class="d-flex align-items-center justify-content-between mb-4">
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" id="remember" name="remember" value="1" {{ old('remember') ? 'checked' : '' }}>
-                            <label class="form-check-label" for="remember" style="font-size: 0.83rem; color: var(--rb-muted);">Ingat saya</label>
+                        <div class="mb-3">
+                            <label for="password" class="form-label auth-label">PASSWORD</label>
+                            <div class="input-icon position-relative">
+                                <i class="bi bi-lock"></i>
+                                <input type="password" id="password" name="password"
+                                       class="form-control @error('password') is-invalid @enderror"
+                                       placeholder="Enter your password" autocomplete="current-password" required
+                                       style="padding-right: 44px;">
+                                <button type="button" class="auth-password-toggle" data-password-toggle="#password" aria-label="Show password">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                            @error('password')
+                                <div class="invalid-feedback d-block">{{ $message }}</div>
+                            @enderror
                         </div>
+
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="remember" name="remember" value="1" {{ old('remember') ? 'checked' : '' }}>
+                                <label class="form-check-label" for="remember" style="font-size: 0.85rem; color: var(--rb-muted);">Remember me on this device</label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-rb btn-rb-primary w-100 auth-submit">
+                            LOGIN <i class="bi bi-box-arrow-in-right ms-1"></i>
+                        </button>
+                    </form>
+
+                    <div class="auth-role-note">
+                        <i class="bi bi-shield-check"></i>
+                        <span>Your role (Admin/Supervisor or Kapster) is detected automatically upon sign-in to route you to the right workspace.</span>
                     </div>
-
-                    <button type="submit" class="btn-rb btn-rb-primary w-100" style="padding: 12px 18px;">
-                        <i class="bi bi-box-arrow-in-right"></i> Masuk ke Dashboard
-                    </button>
-                </form>
-
-                <div class="auth-foot">
-                    <a href="{{ route('landing') }}"><i class="bi bi-arrow-left me-1"></i>Kembali ke halaman utama</a>
-                    <span>Belum memiliki akses? Hubungi Admin / Supervisor Ruang Barber.</span>
                 </div>
             </div>
         </section>
